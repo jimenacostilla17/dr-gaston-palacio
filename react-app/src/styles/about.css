@@ -1,0 +1,53 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 80px);
+}
+.about__photo { position: relative; }
+.about__frame { overflow: hidden; aspect-ratio: 5 / 6; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.about__frame img { width: 100%; height: 100%; object-fit: cover; }
+.about__caption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 40px);
+  margin: -44px auto 0;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.about__caption strong { display: block; color: var(--navy-900); line-height: 1.3; }
+.about__caption small { color: var(--text-light); font-size: 0.88rem; }
+
+.about__text p { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.85; color: var(--text); }
+.about__text p + p { margin-top: 20px; }
+
+.word--strong { color: var(--primary); font-weight: 700; }
+.word--light { color: var(--primary-light); font-weight: 600; }
+.word--accent { color: var(--navy-800); font-weight: 700; background: linear-gradient(transparent 62%, var(--sky-100) 62%); }
+
+/* Cascada palabra por palabra */
+.cascade .word { opacity: 0.12; transition: opacity 0.5s ease; transition-delay: calc(var(--i) * 18ms); }
+.cascade.is-visible .word { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cascade .word { opacity: 1; } }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.value-card { padding: 28px 24px; }
+.value-card h3 { margin: 18px 0 8px; font-size: 1.1rem; }
+.value-card p { color: var(--text-light); font-size: 0.95rem; }
+
+@media (max-width: 1023px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 800px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__photo { max-width: 420px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 520px) { .values-grid { grid-template-columns: 1fr; } }
