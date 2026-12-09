@@ -16,27 +16,28 @@ npm run preview    # sirve dist/ en http://localhost:4173 para revisarla
 ## Estructura
 
 ```
-index.html            HTML base: título, descripción, metadatos para redes, favicon
+index.html                 HTML base: título, descripción, metadatos para redes, favicon
 src/
-  main.jsx            Punto de entrada
-  App.jsx             Orden de las secciones de la página
-  data/site.js        Identidad, contacto, horarios, menú y BOOKING_URL (turnos)
-  data/content.js     Textos de secciones, formación, certificaciones, servicios, opiniones
-  assets/img/         Fotos optimizadas en WebP
-  hooks/              useInView (animaciones), useScrollSpy (menú activo), useCountUp (contadores)
-  utils/motion.js     Detecta "reducir movimiento" del sistema
-  components/layout/  Header (menú fijo + hamburguesa), Footer
-  components/sections Hero, About, Training, Services, Testimonials, Office, Contact
-  components/ui/      Section (sección + encabezado), SectionHeading, Reveal, BookingButton,
-                      Lightbox, Thumb (miniatura ampliable), WhatsAppIcon
-  styles/             tokens.css (colores/tipografía) + un CSS por sección
-  test/               Pruebas de la página completa
-public/               favicon, apple-touch-icon, imagen para redes, robots.txt
+  main.jsx                 Punto de entrada: monta <App /> en la página
+  App.jsx                  Orden de las secciones de la página
+  datos/sitio.js           Identidad, contacto, horarios, menú y BOOKING_URL (turnos)
+  datos/contenido.js       Textos de secciones, formación, certificaciones, servicios, opiniones
+  recursos/imagenes/       Fotos optimizadas en WebP
+  hooks/                   useEnPantalla (animaciones al hacer scroll),
+                           useSeccionActiva (enlace activo del menú), useContador (números animados)
+  utilidades/movimiento.js Detecta la opción "reducir movimiento" del sistema
+  componentes/estructura/  Encabezado (menú fijo + hamburguesa), PieDePagina
+  componentes/secciones/   Portada, SobreMi, Formacion, Servicios, Opiniones, Consultorio, Contacto
+  componentes/comunes/     Seccion, TituloSeccion, Aparecer (animación), BotonTurno,
+                           VisorImagenes, Miniatura, IconoWhatsApp
+  estilos/                 variables.css (colores/tipografía) + un CSS por sección
+  pruebas/                 Pruebas automáticas de la página completa
+public/                    favicon, apple-touch-icon, imagen para redes, robots.txt
 ```
 
 ## Turnos
 
-Todos los botones usan `BookingButton`, que apunta a `BOOKING_URL` en `src/data/site.js`:
+Todos los botones usan `BotonTurno`, que apunta a `BOOKING_URL` en `src/datos/sitio.js`:
 `https://cpalacio.jizen.com.ar/online/1?mid=2` (muestra a "Palacio, Gastón Antonio"
 preseleccionado). Si cambia, se modifica en un solo lugar.
 

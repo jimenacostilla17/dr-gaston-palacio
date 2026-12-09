@@ -1,0 +1,13 @@
+/* Archivo principal de estilos: importa todos los demás en orden. */
+@import './variables.css';   /* colores, tipografías y medidas */
+@import './base.css';        /* estilos generales de la página */
+@import './componentes.css'; /* botones, tarjetas y piezas reutilizables */
+@import './encabezado.css';
+@import './portada.css';
+@import './sobre-mi.css';
+@import './formacion.css';
+@import './servicios.css';
+@import './opiniones.css';
+@import './consultorio.css';
+@import './contacto.css';
+@import './pie-de-pagina.css';
